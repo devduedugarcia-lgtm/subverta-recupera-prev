@@ -82,3 +82,14 @@ Como você quer começar?
 
 Sem pressa de responder: a pausa de ontem era para descansar a memória,
 não para trocar o localStorage por cobrança rsrs.
+
+## Senha provisória antes do deploy (29/12/2026)
+
+Por desencargo, antes de publicar entra uma senha única provisória:
+`APP_PASSWORD` nas variáveis da Vercel (nunca no código nem no chat),
+tela de login simples, cookie de sessão HttpOnly assinado com HMAC
+(`SESSION_SECRET` opcional; sem ele, a assinatura deriva da própria
+senha e trocá-la invalida as sessões). `/api/modulo` e `/api/importar`
+exigem sessão válida — a importação mantém também o `IMPORT_TOKEN`.
+Sem `APP_PASSWORD` configurada, a API responde 503 e nada abre.
+Não substitui o login definitivo com usuários e papéis da etapa 2.

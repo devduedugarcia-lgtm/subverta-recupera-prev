@@ -1,11 +1,14 @@
 import { rest } from "./_supabase.js";
+import { exigirSessao, igualSeguro } from "./_auth.js";
 
 // Gravação de agregados processados no navegador. XML bruto nunca entra.
 // Protocolo é o índice único: upsert sem duplicar e sem zerar a base antiga.
-// Etapa 1 sem login: rota protegida por IMPORT_TOKEN no servidor.
+// Rota protegida pela sessão provisória (APP_PASSWORD) e, além dela,
+// pelo IMPORT_TOKEN no servidor — as duas portas, não uma ou outra.
 export default async function handler(req, res) {
   if (req.method !== "POST") return res.status(405).json({ erro: "POST" });
-  if (!process.env.IMPORT_TOKEN || req.headers["x-import-token"] !== process.env.IMPORT_TOKEN) {
+  if (!exigirSessao(req, res)) return;
+  if (!process.env.IMPORT_TOKEN || !igualSeguro(req.headers["x-import-token"], process.env.IMPORT_TOKEN)) {
     return res.status(401).json({ erro: "token de importação inválido" });
   }
   const { lote, rubricas = [], eventos = [] } = req.body || {};

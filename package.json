@@ -1,1 +1,1 @@
-{"name":"subverta-recupera-prev","private":true,"scripts":{"test":"node tests/aceite.mjs"},"type":"module"}
+{"name":"subverta-recupera-prev","private":true,"scripts":{"test":"node tests/aceite.mjs && node tests/auth.mjs"},"type":"module"}

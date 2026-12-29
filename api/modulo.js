@@ -1,4 +1,5 @@
 import { rest } from "./_supabase.js";
+import { exigirSessao } from "./_auth.js";
 
 // Leitura por módulo: uma view por card, buscada só ao clicar (lazy).
 const VIEWS = {
@@ -10,6 +11,7 @@ const VIEWS = {
 };
 
 export default async function handler(req, res) {
+  if (!exigirSessao(req, res)) return;
   const nome = req.query?.nome;
   const caminho = VIEWS[nome];
   if (!caminho) return res.status(400).json({ erro: "módulo desconhecido" });

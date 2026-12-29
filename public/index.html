@@ -10,8 +10,20 @@
 <header>
   <h1>Apurador de Verbas Indenizatórias</h1>
   <p>Etapa 1 · front e back-end conversando · registros só ao clicar no módulo</p>
+  <button id="sair" type="button" hidden>Sair</button>
 </header>
-<main id="dashboard" class="cards"></main>
+<section id="login" hidden>
+  <form id="login-form">
+    <h2>Entrada provisória</h2>
+    <p>Informe a senha de acesso definida na Vercel (<code>APP_PASSWORD</code>).</p>
+    <label>Senha
+      <input id="login-senha" type="password" autocomplete="current-password" required>
+    </label>
+    <button type="submit">Entrar</button>
+    <p id="login-erro" class="erro" role="alert"></p>
+  </form>
+</section>
+<main id="dashboard" class="cards" hidden></main>
 <section id="modulo" hidden>
   <button id="voltar" type="button">← Módulos</button>
   <h2 id="modulo-titulo"></h2>
